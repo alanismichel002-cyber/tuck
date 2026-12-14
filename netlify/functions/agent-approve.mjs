@@ -28,7 +28,8 @@ export function createApproveHandler(deps = {}) {
           return json(409, { error: `${f.path} changed since the agent proposed this. Ask the agent again.` });
         }
       }
-      const message = `${v.proposal.summary}\n\nApproved on the Tuck Agents page.\nProposed by: ${agentName}\nApproved by: ${who.user.email || who.user.id}`;
+      // The repo is public: never put the approver's email or id in the commit message.
+      const message = `${v.proposal.summary}\n\nApproved on the Tuck Agents page.\nProposed by: ${agentName}\nApproved by: super admin`;
       const commit = await github.commitFiles(v.proposal.files, message);
       return json(200, { ok: true, commit, branch: github.branch });
     } catch (err) {

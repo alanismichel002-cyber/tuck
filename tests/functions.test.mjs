@@ -210,6 +210,8 @@ test('approve: commits the exact files in one commit and moves main', async () =
   assert.equal(repo.state.files['public/plan.html'], '<p>New</p>');
   assert.equal(repo.state.files['docs/new.md'], '# New doc\n');
   assert.match(repo.state.commits[0], /^Update plan copy\n\nApproved on the Tuck Agents page/);
+  assert.match(repo.state.commits[0], /Approved by: super admin$/);
+  assert.ok(!repo.state.commits[0].includes('@') && !repo.state.commits[0].includes('u1'), 'commit must not contain the approver email or id');
   assert.equal(repo.state.pendingCommit.parents[0], 'c0');
   assert.equal(repo.state.lastAuth, 'Bearer ghp_test');
 });
