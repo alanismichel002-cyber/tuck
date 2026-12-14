@@ -1,5 +1,5 @@
 // Tuck service worker. Bump CACHE when any file in SHELL changes.
-const CACHE = 'tuck-v1';
+const CACHE = 'tuck-v2';
 const SHELL = [
   '/', '/index.html', '/plan.html', '/how-it-works.html', '/resources.html', '/offline.html',
   '/login.html', '/profile.html',
