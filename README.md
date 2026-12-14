@@ -4,7 +4,7 @@
 
 Tuck is built and maintained by a team of **14 AI agents** (Claude Code subagents) with their own skills, knowledge folders and brains, led by an orchestrator. The live app has an **Agents page** where the owner keeps talking to the team: an agent proposes a change, the owner reviews the diff and clicks **Approve**, and the change is committed to GitHub and redeployed by Netlify.
 
-- Live site: https://calm-kleicha-8f3c80.netlify.app
+- Live site: https://tuck-budget.netlify.app
 - Built by following [Build Any App With Your Own AI Agent Team](https://claude.ai/artifact/LfL5jrYCVci8WDbLwCWhWX)
 
 ## What's in the repo
@@ -22,7 +22,7 @@ Tuck is built and maintained by a team of **14 AI agents** (Claude Code subagent
 
 ### 1. Supabase
 1. **SQL Editor:** run `supabase/migrations/20261103000000_profiles.sql`, then `supabase/migrations/20261214000000_roles_and_budgets.sql`. Both are safe to run again.
-2. **Authentication > URL Configuration:** Site URL `https://calm-kleicha-8f3c80.netlify.app`; Redirect URLs `https://calm-kleicha-8f3c80.netlify.app/**` and `http://localhost:8888/**`.
+2. **Authentication > URL Configuration:** Site URL `https://tuck-budget.netlify.app`; Redirect URLs `https://tuck-budget.netlify.app/**` and `http://localhost:8888/**`.
 3. **Authentication > Sign In / Providers > Google:** turn it on and paste the Google Client ID and secret (see below). Copy the Callback URL shown there.
 
 **Google Cloud** (for Continue with Google): Google Auth Platform > Get started (External) > Clients > Create client > Web application. JavaScript origins: your Netlify address and `http://localhost:8888`. Redirect URI: the Supabase Callback URL (`https://fvyvsrvaaoaxrbutlubw.supabase.co/auth/v1/callback`). In Audience > Test users, add your Gmail. The client secret goes only into Supabase.
