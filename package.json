@@ -1,0 +1,19 @@
+{
+  "name": "tuck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tuck: spend with a plan, save without thinking. A budgeting PWA built and maintained by an AI agent team.",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:team": "node scripts/build-team.mjs",
+    "build": "npm run build:team && npm test",
+    "test": "node --test 'tests/*.test.*' && node scripts/run-knowledge-examples.mjs",
+    "check:browser": "node tests/browser.check.mjs",
+    "dev": "npx netlify-cli dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@netlify/blobs": "^11.1.13"
+  }
+}

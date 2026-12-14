@@ -1,0 +1,13 @@
+/* A glass card that stays readable: solid fallback, blur only where supported. */
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(140, 33, 85, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(140, 33, 85, 0.12);
+}
+@supports (backdrop-filter: blur(16px)) {
+  .glass { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px) saturate(140%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: #fff; backdrop-filter: none; }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources · Tuck</title>
+<meta name="description" content="Tuck splits every paycheck into bills, savings and spending, and shows what you can safely spend today.">
+<meta name="theme-color" content="#8C2155">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12h24v10a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8V12z" stroke="#8C2155" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16s-6.5-3.8-6.5-8A3.3 3.3 0 0 1 18 6.2 3.3 3.3 0 0 1 24.5 8c0 4.2-6.5 8-6.5 8z" fill="#F28CB5"/></svg>
+    <span>tuck</span>
+  </a>
+  <div class="nav-links">
+    <a href="/plan.html">Plan</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/resources.html">Resources</a>
+    <a href="/agents.html" id="nav-agents" hidden>Agents</a>
+    <a class="btn btn-plum" href="/login.html" id="nav-account">Log in</a>
+  </div>
+</nav>
+</div>
+<main id="main" class="wrap prose">
+  <h1>Resources</h1>
+  <p>Every link this project relies on.</p>
+  <h2>This project</h2>
+  <ul>
+    <li><a href="https://github.com/alanismichel002-cyber/tuck">Source code on GitHub</a> (docs/, .claude/agents, .claude/skills, knowledge/)</li>
+    <li><a href="https://github.com/alanismichel002-cyber/tuck/blob/main/docs/README.md">Research and decisions</a></li>
+    <li><a href="https://claude.ai/artifact/LfL5jrYCVci8WDbLwCWhWX">Step-by-step guide: Build any app with your own AI agent team</a></li>
+    <li><a href="https://mcp-api.netlify.app/">Vibe Coding API Directory</a> (free APIs and login guides)</li>
+  </ul>
+  <h2>Data</h2>
+  <ul>
+    <li><a href="https://date.nager.at/Api">Nager.Date public holiday API</a></li>
+    <li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm">Federal Reserve holiday schedule</a></li>
+    <li><a href="https://www.consumerfinance.gov/consumer-tools/budgeting/">CFPB budgeting tools</a></li>
+  </ul>
+  <h2>Platform</h2>
+  <ul>
+    <li><a href="https://docs.netlify.com/build/functions/overview/">Netlify Functions</a> · <a href="https://docs.netlify.com/build/functions/configuration/">Function limits and configuration</a> · <a href="https://docs.netlify.com/manage/routing/headers/">Custom headers</a></li>
+    <li><a href="https://supabase.com/docs/guides/auth">Supabase Auth</a> · <a href="https://supabase.com/docs/guides/auth/social-login/auth-google">Sign in with Google</a> · <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Row level security</a></li>
+    <li><a href="https://platform.claude.com/docs/en/api/messages">Claude Messages API</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use</a></li>
+    <li><a href="https://docs.github.com/en/rest/git">GitHub Git Data API</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Fine-grained tokens</a></li>
+    <li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></li>
+  </ul>
+  <h2>Design and quality</h2>
+  <ul>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps">MDN Progressive Web Apps</a> · <a href="https://web.dev/articles/install-criteria">Install criteria</a></li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2</a></li>
+    <li><a href="https://owasp.org/Top10/">OWASP Top 10</a> · <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM apps</a></li>
+    <li><a href="https://playwright.dev/">Playwright</a> · <a href="https://nodejs.org/api/test.html">node:test</a></li>
+  </ul>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong class="foot-brand">tuck</strong>&nbsp; Spend with a plan. Save without thinking.</span>
+    <span class="foot-links"><a href="/plan.html">Plan</a> · <a href="/how-it-works.html">How it works</a> · <a href="/resources.html">Resources</a> · <a href="https://github.com/alanismichel002-cyber/tuck">GitHub</a></span>
+    <span>© 2026 Tuck</span>
+  </div>
+</footer>
+</body>
+</html>

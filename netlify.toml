@@ -1,0 +1,22 @@
+# Tuck on Netlify. See README.md for the environment variables.
+[build]
+  publish = "public"
+  command = "npm run build"   # bundles the agent team, then runs every test (a failing test stops the deploy)
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Pretty URLs used by older links.
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 301
+
+[[redirects]]
+  from = "/profile"
+  to = "/profile.html"
+  status = 301

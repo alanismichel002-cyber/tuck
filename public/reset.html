@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose a new password · Tuck</title>
+<meta name="description" content="Tuck splits every paycheck into bills, savings and spending, and shows what you can safely spend today.">
+<meta name="theme-color" content="#8C2155">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+<script src="/js/reset.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12h24v10a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8V12z" stroke="#8C2155" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16s-6.5-3.8-6.5-8A3.3 3.3 0 0 1 18 6.2 3.3 3.3 0 0 1 24.5 8c0 4.2-6.5 8-6.5 8z" fill="#F28CB5"/></svg>
+    <span>tuck</span>
+  </a>
+  <div class="nav-links">
+    <a href="/plan.html">Plan</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/resources.html">Resources</a>
+    <a href="/agents.html" id="nav-agents" hidden>Agents</a>
+    <a class="btn btn-plum" href="/login.html" id="nav-account">Log in</a>
+  </div>
+</nav>
+</div>
+<main id="main" class="auth-page wrap">
+  <div class="card">
+    <h1>Choose a new password</h1>
+    <p class="sub">Pick something you don't use anywhere else.</p>
+    <div id="msg" class="msg" role="status" hidden></div>
+    <form id="reset-form" novalidate hidden>
+      <div class="field">
+        <label for="new-password">New password</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
+        <small>At least 6 characters.</small>
+      </div>
+      <div class="field">
+        <label for="confirm-password">Type it again</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <button id="save" type="submit" class="btn btn-plum">Save new password</button>
+    </form>
+    <p class="switch"><a href="/login.html">Back to log in</a></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong class="foot-brand">tuck</strong>&nbsp; Spend with a plan. Save without thinking.</span>
+    <span class="foot-links"><a href="/plan.html">Plan</a> · <a href="/how-it-works.html">How it works</a> · <a href="/resources.html">Resources</a> · <a href="https://github.com/alanismichel002-cyber/tuck">GitHub</a></span>
+    <span>© 2026 Tuck</span>
+  </div>
+</footer>
+</body>
+</html>

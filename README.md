@@ -1,87 +1,67 @@
 # Tuck
 
-Tuck's website: a static site (plain HTML, CSS and JavaScript) hosted on Netlify,
-with accounts and profiles stored in [Supabase](https://supabase.com).
+**Spend with a plan. Save without thinking.** Tuck is a budgeting web app you can install on your phone. Enter your balance, paycheck and bills, and Tuck shows one number: **what you can safely spend today**. Paydays that land on a weekend or a US bank holiday are moved to the day the money really arrives, using the free [Nager.Date](https://date.nager.at) API.
 
-| File | What it is |
+Tuck is built and maintained by a team of **14 AI agents** (Claude Code subagents) with their own skills, knowledge folders and brains, led by an orchestrator. The live app has an **Agents page** where the owner keeps talking to the team: an agent proposes a change, the owner reviews the diff and clicks **Approve**, and the change is committed to GitHub and redeployed by Netlify.
+
+- Live site: https://calm-kleicha-8f3c80.netlify.app
+- Built by following [Build Any App With Your Own AI Agent Team](https://claude.ai/artifact/LfL5jrYCVci8WDbLwCWhWX)
+
+## What's in the repo
+| Path | What it is |
 | --- | --- |
-| `index.html` | Home page |
-| `login.html` | Log in / sign up: **Continue with Google** or email and password |
-| `profile.html` | The signed-in user's profile, which they can edit and save |
-| `app.js` | Shared Supabase setup used by every page |
-| `config.js` | Your Supabase Project URL and publishable (anon) key |
-| `supabase/profiles.sql` | Creates the `profiles` table and its security rules |
+| `public/` | The site: Home, **Plan** (Safe to spend, Payday split, Bill Radar, Nests), Log in (email, Google, forgot password), Profile, **Agents**, How it works, Resources, Offline; PWA manifest, service worker, icons, security headers |
+| `netlify/functions/` | `agents`, `agent-chat`, `agent-approve`: the Agent Console API (Claude API + GitHub) |
+| `supabase/migrations/` | `profiles` (with `role`), `budgets`, row level security |
+| `supabase/manual/promote-super-admin.sql` | Makes you the super admin |
+| `.claude/agents/`, `.claude/skills/`, `knowledge/` | The agent team, shared skills and each agent's knowledge |
+| `docs/` | Research, roster, brains, decisions, architecture, testing |
+| `tests/` | Unit, function, browser (Playwright) and SQL checks |
 
-## How it works
+## Deploy (one time)
 
-1. A visitor clicks **Continue with Google** on `login.html`.
-2. Supabase sends them to Google, then back to `profile.html`, signed in.
-   The first time, Supabase creates their account automatically.
-3. A database trigger creates their `profiles` row, starting with their Google name and photo.
-4. On `profile.html` they edit their name, username, savings goal, bio and photo, then click **Save profile**.
-   Row Level Security means each person can only read and change their own profile.
+### 1. Supabase
+1. **SQL Editor:** run `supabase/migrations/20261103000000_profiles.sql`, then `supabase/migrations/20261214000000_roles_and_budgets.sql`. Both are safe to run again.
+2. **Authentication > URL Configuration:** Site URL `https://calm-kleicha-8f3c80.netlify.app`; Redirect URLs `https://calm-kleicha-8f3c80.netlify.app/**` and `http://localhost:8888/**`.
+3. **Authentication > Sign In / Providers > Google:** turn it on and paste the Google Client ID and secret (see below). Copy the Callback URL shown there.
 
-Email-and-password sign-up still works, and those users get a profile the same way.
+**Google Cloud** (for Continue with Google): Google Auth Platform > Get started (External) > Clients > Create client > Web application. JavaScript origins: your Netlify address and `http://localhost:8888`. Redirect URI: the Supabase Callback URL (`https://fvyvsrvaaoaxrbutlubw.supabase.co/auth/v1/callback`). In Audience > Test users, add your Gmail. The client secret goes only into Supabase.
 
-## Setup (one time, about 15 minutes)
+### 2. Netlify
+1. **Import from Git > GitHub > this repo.** `netlify.toml` fills in everything: build `npm run build` (bundles the team and runs the tests), publish `public`, functions `netlify/functions`.
+2. **Project configuration > Environment variables:**
 
-You need three things connected: the database table, a Google OAuth client, and the Google provider in Supabase.
+| Variable | Value | Secret? |
+| --- | --- | --- |
+| `SUPABASE_URL` | `https://fvyvsrvaaoaxrbutlubw.supabase.co` | no |
+| `SUPABASE_PUBLISHABLE_KEY` | the `sb_publishable_...` key (same as `public/config.js`) | no |
+| `ANTHROPIC_API_KEY` | console.anthropic.com, in its own workspace with a low monthly spend limit | **yes** |
+| `GITHUB_TOKEN` | github.com/settings/personal-access-tokens/new: fine-grained, only this repo, Contents **Read and write**, 90 days | **yes** |
+| `GITHUB_REPO` | `alanismichel002-cyber/tuck` | no |
+| `GITHUB_BRANCH` | `main` | no |
+| `AGENT_DAILY_LIMIT` | `40` (optional) | no |
+| `AGENTS_ENABLED` | `true` (set `false` to switch agents off) | no |
 
-### 1. Create the profiles table
+3. Tick **Contains secret values** for the two keys, then **Deploys > Trigger deploy** so the functions pick them up.
 
-1. Open your project at [supabase.com/dashboard](https://supabase.com/dashboard).
-2. Go to **SQL Editor > New query**.
-3. Paste the contents of `supabase/profiles.sql` and click **Run**.
+If your Supabase project is different, also change the Supabase host in `public/_headers` (Content-Security-Policy) and `public/config.js`.
 
-It's safe to run if you already have a `profiles` table: it only adds what's missing.
+### 3. Make yourself the super admin
+Sign in on the live site once, then run `supabase/manual/promote-super-admin.sql` in the SQL Editor (step 1 lists accounts; step 2 promotes yours). Reload the **Agents** page.
 
-### 2. Create Google sign-in credentials
+## Use it
+- **Plan:** fill in the form (or tap *Try sample numbers*) and save. No account needed; log in to keep the plan on every device.
+- **Install:** iPhone: Safari > Share > Add to Home Screen. Android: Chrome > Install.
+- **Agents:** pick an agent, ask a question or for a change, review the diff, click **Approve and ship to main**. Netlify redeploys in a minute or two.
 
-1. Go to [console.cloud.google.com](https://console.cloud.google.com) and create a project (or pick one).
-2. **APIs & Services > OAuth consent screen** (called **Google Auth Platform** in newer consoles):
-   - User type: **External**. App name: `Tuck`. Add your support email.
-   - Under **Authorized domains**, add `supabase.co` (and your own domain later, if you get one).
-   - Scopes: `email`, `profile`, `openid` are enough.
-   - While the app is in **Testing**, only the test users you list can sign in. Click **Publish app** when you're ready for everyone.
-3. **APIs & Services > Credentials > Create credentials > OAuth client ID**:
-   - Application type: **Web application**.
-   - **Authorized JavaScript origins**: `https://calm-kleicha-8f3c80.netlify.app`
-   - **Authorized redirect URIs**: `https://fvyvsrvaaoaxrbutlubw.supabase.co/auth/v1/callback`
-     (this is your Supabase URL followed by `/auth/v1/callback`; Supabase shows it on the Google provider page too).
-4. Copy the **Client ID** and **Client secret**.
-
-### 3. Turn on Google in Supabase
-
-1. In Supabase: **Authentication > Sign In / Providers > Google**. Turn it on.
-2. Paste the Client ID and Client secret. Save.
-3. **Authentication > URL Configuration**:
-   - **Site URL**: `https://calm-kleicha-8f3c80.netlify.app`
-   - **Redirect URLs**: add `https://calm-kleicha-8f3c80.netlify.app/**`
-     (and `http://localhost:8888/**` if you test locally).
-
-Without the Redirect URL, Google sign-in sends people to the Site URL instead of their profile.
-
-### 4. Deploy
-
-Upload this folder to Netlify (drag and drop it on the site's **Deploys** page), or connect this
-GitHub repo in Netlify with no build command and publish directory `.`.
-
-Then open the site, click **Log in > Continue with Google**, and you should land on your profile.
-
-## Running locally
-
-Any static server works, for example:
-
+## Develop and test
 ```bash
-npx serve -l 8888 .
+npm install
+npm test                 # math, functions (mocked Claude/GitHub/Supabase), knowledge examples
+npm run check:browser    # Playwright: phone layout, Plan, login, Agents approve flow, offline
+npx netlify-cli dev      # local site + functions on http://localhost:8888
 ```
+In Claude Code, talk to the team with `@agent-orchestrator ...` (start a new session after adding agents).
 
-Then open http://localhost:8888 (remember the localhost Redirect URL from step 3).
-
-## Troubleshooting
-
-- **"Unsupported provider: provider is not enabled"**: step 3 isn't saved.
-- **Google says `redirect_uri_mismatch`**: the redirect URI in step 2.3 must exactly match your Supabase callback URL.
-- **"Could not load your profile" / column does not exist**: run `supabase/profiles.sql` (step 1).
-- **Signed in but landed on the home page**: add the Redirect URL in step 3.
-- **"Access blocked: app has not completed verification"**: add yourself as a test user, or publish the consent screen.
+## Security
+Only the super admin can chat with agents or approve changes, and every function checks this on the server. Agents can only change files in `public/`, `docs/`, `knowledge/`, `tests/`, `.claude/agents/` and `.claude/skills/`. Keys live only in Netlify. See `docs/agent-console.md`.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My profile · Tuck</title>
+<meta name="description" content="Tuck splits every paycheck into bills, savings and spending, and shows what you can safely spend today.">
+<meta name="theme-color" content="#8C2155">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+<script src="/js/profile.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12h24v10a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8V12z" stroke="#8C2155" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16s-6.5-3.8-6.5-8A3.3 3.3 0 0 1 18 6.2 3.3 3.3 0 0 1 24.5 8c0 4.2-6.5 8-6.5 8z" fill="#F28CB5"/></svg>
+    <span>tuck</span>
+  </a>
+  <div class="nav-links">
+    <a href="/plan.html">Plan</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/resources.html">Resources</a>
+    <a href="/agents.html" id="nav-agents" hidden>Agents</a>
+    <a class="btn btn-plum" href="/login.html" id="nav-account">Log in</a>
+  </div>
+</nav>
+</div>
+<main id="main" class="auth-page wrap">
+    <div class="card" id="card" hidden>
+      <div class="avatar" id="avatar" aria-hidden="true">?</div>
+      <h1 id="greeting">Your profile</h1>
+      <p class="sub">Update your details. Only you can see and edit them.</p>
+      <div id="msg" class="msg" role="status" hidden></div>
+      <form id="profile-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" readonly>
+        </div>
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input id="full_name" type="text" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="username">
+          <small>3–30 letters, numbers, or underscores.</small>
+        </div>
+        <div class="field">
+          <label for="savings_goal">What are you saving for?</label>
+          <input id="savings_goal" type="text" maxlength="120" placeholder="Emergency fund, spring break...">
+        </div>
+        <div class="field">
+          <label for="bio">About you</label>
+          <textarea id="bio" maxlength="300" rows="3" placeholder="A line or two about you and your money goals."></textarea>
+        </div>
+        <div class="field">
+          <label for="avatar_url">Profile photo link</label>
+          <input id="avatar_url" type="url" maxlength="500" placeholder="https://">
+          <small>Filled in from Google if you signed in with Google. Paste another image link to change it.</small>
+        </div>
+        <button id="save" type="submit" class="btn btn-plum">Save profile</button>
+      </form>
+      <div id="admin-note" class="msg ok admin-note" hidden>You're the super admin. <a href="/agents.html">Open the Agents page</a> to talk to your team.</div>
+      <div class="profile-actions">
+        <a class="btn btn-ghost" href="/plan.html">My Payday Plan</a>
+        <button id="logout" type="button" class="btn btn-ghost">Log out</button>
+      </div>
+    </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong class="foot-brand">tuck</strong>&nbsp; Spend with a plan. Save without thinking.</span>
+    <span class="foot-links"><a href="/plan.html">Plan</a> · <a href="/how-it-works.html">How it works</a> · <a href="/resources.html">Resources</a> · <a href="https://github.com/alanismichel002-cyber/tuck">GitHub</a></span>
+    <span>© 2026 Tuck</span>
+  </div>
+</footer>
+</body>
+</html>

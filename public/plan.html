@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payday Plan · Tuck</title>
+<meta name="description" content="Tuck splits every paycheck into bills, savings and spending, and shows what you can safely spend today.">
+<meta name="theme-color" content="#8C2155">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+<script src="/js/tuck-core.js" defer></script>
+<script src="/js/plan.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12h24v10a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8V12z" stroke="#8C2155" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16s-6.5-3.8-6.5-8A3.3 3.3 0 0 1 18 6.2 3.3 3.3 0 0 1 24.5 8c0 4.2-6.5 8-6.5 8z" fill="#F28CB5"/></svg>
+    <span>tuck</span>
+  </a>
+  <div class="nav-links">
+    <a href="/plan.html">Plan</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/resources.html">Resources</a>
+    <a href="/agents.html" id="nav-agents" hidden>Agents</a>
+    <a class="btn btn-plum" href="/login.html" id="nav-account">Log in</a>
+  </div>
+</nav>
+</div>
+<main id="main" class="wrap plan">
+  <header class="plan-head">
+    <h1>Your Payday Plan</h1>
+    <p class="sub"><span id="signed-in-note"></span> <span id="holiday-status" class="muted"></span></p>
+  </header>
+
+  <section id="empty" class="card empty" hidden>
+    <h2>Let's find your number</h2>
+    <p>Fill in the form below to see what you can safely spend today. Not sure? Try the sample numbers first.</p>
+  </section>
+
+  <section id="results" class="plan-grid" hidden aria-live="polite">
+    <div class="bal big">
+      <small>Safe to spend today</small>
+      <b id="safe">$0.00</b>
+      <p id="payday-line"></p>
+      <p id="payday-why" class="why" hidden></p>
+      <p id="set-aside" class="aside"></p>
+      <p id="shortfall" class="shortfall" hidden></p>
+    </div>
+    <div class="card">
+      <h2>Payday split</h2>
+      <div class="split-bar" aria-hidden="true"><i id="bar-bills" class="s-bills"></i><i id="bar-tuck" class="s-tuck"></i></div>
+      <dl class="split">
+        <div><dt><span class="dot s-bills"></span>Bills</dt><dd id="split-bills"></dd></div>
+        <div><dt><span class="dot s-tuck"></span>Auto-Tuck</dt><dd id="split-tuck"></dd></div>
+        <div><dt><span class="dot s-spend"></span>Spending</dt><dd id="split-spend"></dd></div>
+      </dl>
+      <p id="split-note" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2>Bill Radar</h2>
+      <p class="muted small">Due in the next 14 days</p>
+      <ul id="radar" class="list"></ul>
+    </div>
+    <div class="card">
+      <h2>Nests</h2>
+      <ul id="nest-list" class="list nests"></ul>
+    </div>
+  </section>
+
+  <details id="setup" class="card setup">
+    <summary><h2>Set up or change my plan</h2></summary>
+    <form id="plan-form" novalidate>
+      <div id="form-msg" class="msg" role="status" hidden></div>
+      <div class="form-grid">
+        <div class="field"><label for="balance">Checking balance right now ($)</label><input id="balance" inputmode="decimal" autocomplete="off" placeholder="250.00"></div>
+        <div class="field"><label for="paycheck">Take-home pay per paycheck ($)</label><input id="paycheck" inputmode="decimal" autocomplete="off" placeholder="1200.00"></div>
+        <div class="field"><label for="frequency">How often you get paid</label>
+          <select id="frequency"><option value="weekly">Every week</option><option value="biweekly" selected>Every two weeks</option><option value="semimonthly">Twice a month (15th and last day)</option><option value="monthly">Once a month</option></select></div>
+        <div class="field"><label for="payday">A recent or upcoming payday</label><input id="payday" type="date"></div>
+        <div class="field"><label for="tuck">Auto-Tuck: save this % of each paycheck</label>
+          <select id="tuck"><option>0</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+      </div>
+      <fieldset>
+        <legend>Monthly bills</legend>
+        <p class="muted small cols"><span>Name</span><span>Amount ($)</span><span>Due day</span></p>
+        <div id="bills"></div>
+        <button type="button" id="add-bill" class="linkbtn">+ Add a bill</button>
+      </fieldset>
+      <fieldset>
+        <legend>Nests (savings goals)</legend>
+        <p class="muted small cols"><span>Name</span><span>Saved ($)</span><span>Goal ($)</span></p>
+        <div id="nests"></div>
+        <button type="button" id="add-nest" class="linkbtn">+ Add a Nest</button>
+      </fieldset>
+      <div class="row-actions">
+        <button id="save" type="submit" class="btn btn-plum">Save my plan</button>
+        <button id="demo" type="button" class="btn btn-ghost">Try sample numbers</button>
+      </div>
+    </form>
+  </details>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong class="foot-brand">tuck</strong>&nbsp; Spend with a plan. Save without thinking.</span>
+    <span class="foot-links"><a href="/plan.html">Plan</a> · <a href="/how-it-works.html">How it works</a> · <a href="/resources.html">Resources</a> · <a href="https://github.com/alanismichel002-cyber/tuck">GitHub</a></span>
+    <span>© 2026 Tuck</span>
+  </div>
+</footer>
+</body>
+</html>

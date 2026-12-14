@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agents · Tuck</title>
+<meta name="description" content="Tuck splits every paycheck into bills, savings and spending, and shows what you can safely spend today.">
+<meta name="theme-color" content="#8C2155">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+<script src="/js/agents.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M6 12h24v10a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8V12z" stroke="#8C2155" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 16s-6.5-3.8-6.5-8A3.3 3.3 0 0 1 18 6.2 3.3 3.3 0 0 1 24.5 8c0 4.2-6.5 8-6.5 8z" fill="#F28CB5"/></svg>
+    <span>tuck</span>
+  </a>
+  <div class="nav-links">
+    <a href="/plan.html">Plan</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/resources.html">Resources</a>
+    <a href="/agents.html" id="nav-agents" hidden>Agents</a>
+    <a class="btn btn-plum" href="/login.html" id="nav-account">Log in</a>
+  </div>
+</nav>
+</div>
+<main id="main" class="wrap agents">
+  <header class="plan-head">
+    <h1>Your agent team</h1>
+    <p class="sub">Talk to the experts who build Tuck. When one proposes a change, review the diff and click Approve: it commits to GitHub and Netlify redeploys.</p>
+  </header>
+
+  <section id="gate-signin" class="card gate" hidden>
+    <h2>Sign in to talk to your agents</h2>
+    <p>Only Tuck's super admin can use this page.</p>
+    <a class="btn btn-plum" href="/login.html?next=/agents.html">Log in</a>
+  </section>
+  <section id="gate-noaccess" class="card gate" hidden>
+    <h2>No access</h2>
+    <p>You're signed in as <strong id="noaccess-email"></strong>, which is a regular account. Only the super admin can chat with agents or approve changes.</p>
+    <p class="muted small">Owner? Run <code>supabase/manual/promote-super-admin.sql</code> in the Supabase SQL Editor, then reload this page.</p>
+  </section>
+  <section id="gate-error" class="card gate" hidden>
+    <h2>The Agents page isn't ready</h2>
+    <p id="gate-error-text"></p>
+  </section>
+
+  <section id="console" hidden>
+    <p id="setup-warn" class="msg error" hidden></p>
+    <div class="team-head"><h2>Team</h2><span id="team-count" class="muted"></span></div>
+    <div id="team" class="team-grid"></div>
+
+    <section id="chat" class="card chat" hidden aria-labelledby="chat-title">
+      <div class="chat-head">
+        <div><h2 id="chat-title"></h2><p id="chat-sub" class="muted small"></p></div>
+        <details class="agent-details"><summary>Brain and knowledge</summary><div id="agent-details"></div></details>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <p id="thinking" class="thinking" hidden></p>
+
+      <div id="proposal" class="proposal" hidden>
+        <h3>Proposed change</h3>
+        <p id="proposal-summary" class="proposal-summary"></p>
+        <div id="proposal-files"></div>
+        <div id="approve-msg" class="msg" role="status" hidden></div>
+        <div class="row-actions">
+          <button id="approve" type="button" class="btn btn-plum">Approve and ship</button>
+          <button id="reject" type="button" class="btn btn-ghost">Reject</button>
+        </div>
+      </div>
+
+      <form id="send-form" class="send">
+        <label for="prompt" class="sr">Message</label>
+        <textarea id="prompt" rows="3" maxlength="4000" placeholder="Ask a question or ask for a change..."></textarea>
+        <div class="row-actions">
+          <button id="send" type="submit" class="btn btn-plum">Send</button>
+          <span id="usage" class="muted small"></span>
+        </div>
+        <div class="examples">
+          <button type="button" class="chip" data-example="What do you know, and which files do you own?">What do you know?</button>
+          <button type="button" class="chip" data-example="On the Plan page, add a line under Safe to spend today that says how much is set aside for Auto-Tuck this payday.">Try a change</button>
+          <button type="button" class="chip" data-example="Review the Plan page on a phone screen and suggest your top three improvements. Don't change anything yet.">Ask for a review</button>
+        </div>
+      </form>
+    </section>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong class="foot-brand">tuck</strong>&nbsp; Spend with a plan. Save without thinking.</span>
+    <span class="foot-links"><a href="/plan.html">Plan</a> · <a href="/how-it-works.html">How it works</a> · <a href="/resources.html">Resources</a> · <a href="https://github.com/alanismichel002-cyber/tuck">GitHub</a></span>
+    <span>© 2026 Tuck</span>
+  </div>
+</footer>
+</body>
+</html>
