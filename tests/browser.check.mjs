@@ -50,7 +50,7 @@ let step = 0;
 function reply() {
   step++;
   if (step % 2 === 1) return { stop_reason: 'tool_use', content: [{ type: 'text', text: 'Reading the Plan page first.' }, { type: 'tool_use', id: 't' + step, name: 'read_file', input: { path: 'public/plan.html' } }] };
-  return { stop_reason: 'tool_use', content: [{ type: 'text', text: 'Done: the heading now says "Your Payday Plan for this week". Check the Plan page after deploy.' },
+  return { stop_reason: 'tool_use', content: [{ type: 'text', text: '**What I changed**\n- The heading now says `Your Payday Plan for this week`.\n- Check the Plan page after deploy.\n\n<img src=x onerror="window.__xss=1">' },
     { type: 'tool_use', id: 't' + step, name: 'propose_changes', input: { summary: 'Rename the Plan page heading', files: [{ path: 'public/plan.html', edits: [{ old_str: '<h1>Your Payday Plan</h1>', new_str: '<h1>Your Payday Plan for this week</h1>' }] }] } }] };
 }
 const mem = new Map();
@@ -208,6 +208,10 @@ try {
   const diff = await page.textContent('#proposal-files');
   check('diff shows the removed and added line', diff.indexOf('-     <h1>Your Payday Plan</h1>') > -1 && diff.indexOf('-     <h1>Your Payday Plan</h1>') < diff.indexOf('+     <h1>') && diff.includes('+     <h1>Your Payday Plan for this week</h1>'), diff.slice(0, 300));
   check('agent reply rendered as text', /Check the Plan page after deploy/.test(await page.textContent('#messages')));
+  check('agent Markdown shows bold, a list and code', (await page.locator('#messages .md .md-h', { hasText: 'What I changed' }).count()) === 1
+    && (await page.locator('#messages .md li').count()) === 2 && (await page.locator('#messages .md code', { hasText: 'Your Payday Plan for this week' }).count()) === 1);
+  check('HTML in agent replies stays text (no injection)', (await page.locator('#messages img').count()) === 0 && !(await page.evaluate(() => window.__xss))
+    && /<img src=x/.test(await page.textContent('#messages')));
   await page.screenshot({ path: path.join(shots, 'agents-proposal.png'), fullPage: true });
   await page.click('#approve');
   await page.waitForSelector('#approve-msg:not([hidden])');

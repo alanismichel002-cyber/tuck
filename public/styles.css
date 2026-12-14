@@ -231,3 +231,13 @@ pre.diff .ctx{display:block;color:#C9B5BE}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .plan section,.agents section,.plan-grid{padding:0}
 .plan > section,.agents > section{margin-bottom:24px}
+/* Agent replies: safe Markdown */
+.bubble .text.md{white-space:normal}
+.md p{margin:0 0 8px}
+.md p:last-child{margin-bottom:0}
+.md .md-h{font-weight:700;color:var(--plum);margin-top:10px}
+.md .md-list{margin:0 0 8px;padding-left:20px}
+.md .md-list li{margin:2px 0}
+.md code{background:var(--pink-soft);color:var(--plum);padding:1px 5px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+.md pre.md-code{background:#1F1418;color:#F3E6EC;border-radius:10px;padding:10px 12px;overflow:auto;margin:0 0 8px}
+.md pre.md-code code{background:none;color:inherit;padding:0}

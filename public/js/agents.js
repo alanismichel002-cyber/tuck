@@ -1,5 +1,5 @@
 // Agents page (Agent Console). Only the super admin gets past the checks, and
-// the server checks again on every request. Model output is shown as text only.
+// the server checks again on every request. Model output is built with textContent (never innerHTML).
 (async function () {
   var $ = function (id) { return document.getElementById(id); };
   var state = { agents: [], current: null, history: {}, proposal: null, busy: false, info: null };
@@ -12,6 +12,62 @@
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+
+  // ---------- safe Markdown ----------
+  // Turns the small Markdown subset agents use into DOM nodes. Every piece of
+  // text goes in with textContent, so model output can never inject HTML.
+  function inline(parent, text) {
+    var re = /(\*\*([^*]+)\*\*|`([^`]+)`|\*([^*\s][^*]*)\*)/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[2] != null) parent.appendChild(el('strong', null, m[2]));
+      else if (m[3] != null) parent.appendChild(el('code', null, m[3]));
+      else parent.appendChild(el('em', null, m[4]));
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+    return parent;
+  }
+  function renderMarkdown(text) {
+    var frag = document.createDocumentFragment();
+    var lines = String(text).replace(/\r/g, '').split('\n');
+    var list = null, para = [];
+    function flushPara() {
+      if (para.length) { frag.appendChild(inline(el('p'), para.join(' '))); para = []; }
+    }
+    function closeList() { list = null; }
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^```/.test(line)) {
+        flushPara(); closeList();
+        var code = [];
+        for (i++; i < lines.length && !/^```/.test(lines[i]); i++) code.push(lines[i]);
+        var pre = el('pre', 'md-code');
+        pre.appendChild(el('code', null, code.join('\n')));
+        frag.appendChild(pre);
+        continue;
+      }
+      var h = /^(#{1,4})\s+(.*)$/.exec(line);
+      var ul = /^\s*[-*•]\s+(.*)$/.exec(line);
+      var ol = /^\s*\d+[.)]\s+(.*)$/.exec(line);
+      if (h) { flushPara(); closeList(); frag.appendChild(inline(el('p', 'md-h'), h[2])); }
+      else if (ul || ol) {
+        flushPara();
+        var tag = ul ? 'ul' : 'ol';
+        if (!list || list.tagName.toLowerCase() !== tag) { list = el(tag, 'md-list'); frag.appendChild(list); }
+        list.appendChild(inline(el('li'), (ul || ol)[1]));
+      } else if (!line.trim()) { flushPara(); closeList(); }
+      else {
+        closeList();
+        var whole = /^\*\*([^*]+)\*\*:?$/.exec(line.trim());
+        if (whole) { flushPara(); frag.appendChild(el('p', 'md-h', whole[1])); }
+        else para.push(line.trim());
+      }
+    }
+    flushPara();
+    return frag;
   }
 
   async function api(path, body) {
@@ -110,7 +166,8 @@
     h.forEach(function (m) {
       var b = el('div', 'bubble ' + (m.role === 'user' ? 'me' : 'them'));
       b.appendChild(el('span', 'who', m.role === 'user' ? 'You' : state.current.name));
-      b.appendChild(el('div', 'text', m.content));
+      if (m.role === 'user') b.appendChild(el('div', 'text', m.content));
+      else { var t = el('div', 'text md'); t.appendChild(renderMarkdown(m.content)); b.appendChild(t); }
       if (m.activity && m.activity.length) b.appendChild(el('div', 'activity', m.activity.join(' · ')));
       list.appendChild(b);
     });
